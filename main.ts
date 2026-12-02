@@ -17,6 +17,11 @@ import { join } from "node:path";
 const LINE =
   "Your glacier's melting, mate — upgrade to artisanal ice, hand-chipped by a walrus sommelier and aged 10,000 years. Your iceberg is just a gas-station slushie.";
 
+// Self-enforce the competition gate: one line, 1–199 characters.
+if (LINE.length < 1 || LINE.length > 199 || LINE.includes("\n")) {
+  throw new Error(`entry length ${LINE.length} out of range 1-199 or not one line`);
+}
+
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
